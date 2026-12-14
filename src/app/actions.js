@@ -23,3 +23,33 @@ pesan };
     return { berhasil: `Terima kasih, ${nama}! Pesanmu sudah
     tersimpan.` };
 }
+
+export async function kirimKontak(data) {
+    const nama = data.nama.trim();
+    const email = data.email.trim();
+    const pesan = data.pesan.trim();
+
+    if (nama === "") {
+        return { error: "Nama wajib diisi." };
+    }
+
+    if (!email.includes("@")) {
+        return { error: "Email harus memuat tanda @." };
+    }
+
+    if (pesan.length < 10) {
+        return { error: "Pesan minimal 10 karakter." };
+    }
+
+    const { error } = await supabaseAdmin
+        .from("messages")
+        .insert({ nama, email, pesan });
+
+    if (error) {
+        return { error: `Pesan gagal dikirim: ${error.message}` };
+    }
+
+    revalidatePath("/");
+
+    return { berhasil: "Pesanmu sudah terkirim." };
+}

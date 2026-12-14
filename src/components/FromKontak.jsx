@@ -1,9 +1,11 @@
+
 "use client";
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { kirimKontak } from "@/app/actions";
 
-export default function FromKontak() {
+export default function FormKontak() {
   const [nama, setNama] = useState("");
   const [email, setEmail] = useState("");
   const [telepon, setTelepon] = useState("");
@@ -11,8 +13,9 @@ export default function FromKontak() {
   const [pesan, setPesan] = useState("");
   const [error, setError] = useState({});
   const [berhasil, setBerhasil] = useState("");
+  const [gagal, setGagal] = useState("");
 
-  function kirim(event) {
+  async function kirim(event) {
     event.preventDefault();
 
     const kesalahan = {};
@@ -39,9 +42,22 @@ export default function FromKontak() {
 
     setError(kesalahan);
     setBerhasil("");
+    setGagal("");
 
     if (Object.keys(kesalahan).length === 0) {
-      setBerhasil("Pesan berhasil divalidasi. Terima kasih sudah menghubungi saya!");
+      const hasil = await kirimKontak({
+        nama,
+        email,
+        pesan,
+      });
+
+      if (hasil.error) {
+        setGagal(hasil.error);
+        return;
+      }
+
+      setBerhasil("Pesanmu sudah terkirim.");
+
       setNama("");
       setEmail("");
       setTelepon("");
@@ -55,7 +71,7 @@ export default function FromKontak() {
 
   const kelasError = "mt-2 text-sm text-red-700 dark:text-red-400";
 
-    return (
+  return (
     <>
       <form onSubmit={kirim} noValidate className="space-y-5">
         <div>
@@ -123,6 +139,10 @@ export default function FromKontak() {
           {error.pesan && <p className={kelasError}>{error.pesan}</p>}
         </div>
 
+        {gagal && (
+          <p className="text-sm text-aksen">{gagal}</p>
+        )}
+
         {berhasil && (
           <p className="text-sm text-green-700 dark:text-green-400">
             {berhasil}
@@ -130,15 +150,9 @@ export default function FromKontak() {
         )}
 
         <Button type="submit" size="lg">
-        Kirim Pesan
+          Kirim Pesan
         </Button>
       </form>
-
-      <p className="mt-4 text-sm text-gray-500">
-        Form ini belum mengirim pesan. Untuk menyapa saya, tulis pesan di halaman Buku Tamu.
-      </p>
     </>
-
-      
   );
 }
