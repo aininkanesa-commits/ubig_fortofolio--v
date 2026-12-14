@@ -6,9 +6,21 @@ import TombolKirim from "@/components/TombolKirim";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
+
+// Fungsi untuk menampilkan notifikasi
+async function kirimDanBeriTahu(stateSebelum, formData) {
+    const hasil = await kirimPesan(stateSebelum, formData);
+
+    if (hasil.berhasil) {
+        toast.success(hasil.berhasil);
+    }
+
+    return hasil;
+}
 
 export default function FormBukuTamu() {
-    const [state, formAction] = useActionState(kirimPesan, {});
+    const [state, formAction] = useActionState(kirimDanBeriTahu, {});
 
     return (
         <form action={formAction} className="space-y-4">
