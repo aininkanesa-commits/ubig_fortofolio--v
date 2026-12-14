@@ -4,17 +4,17 @@ import Hero from "@/components/Hero";
 import ProyekCard from "@/components/ProyekCard";
 import SkillCard from "@/components/SkillCard";
 import { buttonVariants } from "@/components/ui/button";
-import { supabase } from "@/lib/supabase";
+import { supabaseAdmin } from "@/lib/supabase";
 
 export const instant = false;
 
 export default async function Home() {
-  const { data: skills } = await supabase
+  const { data: skills } = await supabaseAdmin
   .from("skills")
   .select("*")
   .order("id");
 
-  const { data: proyekTerbaru, error } = await supabase
+  const { data: proyekTerbaru, error } = await supabaseAdmin
     .from("projects")
     .select("*")
     .order("created_at", { ascending: false })

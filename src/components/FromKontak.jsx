@@ -55,7 +55,8 @@ export default function FromKontak() {
 
   const kelasError = "mt-2 text-sm text-red-700 dark:text-red-400";
 
-  return (
+    return (
+    <>
       <form onSubmit={kirim} noValidate className="space-y-5">
         <div>
           <label className="mb-2 block font-medium">Nama</label>
@@ -132,5 +133,12 @@ export default function FromKontak() {
         Kirim Pesan
         </Button>
       </form>
+
+      <p className="mt-4 text-sm text-gray-500">
+        Form ini belum mengirim pesan. Untuk menyapa saya, tulis pesan di halaman Buku Tamu.
+      </p>
+    </>
+
+      
   );
 }

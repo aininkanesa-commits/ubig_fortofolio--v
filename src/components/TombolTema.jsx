@@ -1,32 +1,30 @@
+
 "use client";
-import { useState, useEffect } from "react";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export default function TombolTema() {
-  const [gelap, setGelap] = useState(false);
+  const [gelap, setGelap] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("tema") === "gelap";
+  });
 
-  
-  useEffect(() => {
-    if (localStorage.getItem("tema") === "gelap") {
-      document.documentElement.classList.add("dark");
-      setGelap(true);
-    }
-  }, []);
-
-  
   function gantiTema() {
-    const isDark = document.documentElement.classList.toggle("dark");
+    const isDark = !gelap;
+
+    document.documentElement.classList.toggle("dark", isDark);
     setGelap(isDark);
     localStorage.setItem("tema", isDark ? "gelap" : "terang");
   }
 
   return (
-  <Button
-    variant="outline"
-    onClick={gantiTema}
-    className="border-white bg-transparent text-white hover:bg-aksen hover:text-white"
-  >
-    {gelap ? "Mode Terang" : "Mode Gelap"}
-  </Button>
-);
+    <Button
+      variant="outline"
+      onClick={gantiTema}
+      className="border-white bg-transparent text-white hover:bg-aksen hover:text-white"
+    >
+      {gelap ? "Mode Terang" : "Mode Gelap"}
+    </Button>
+  );
 }

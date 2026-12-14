@@ -32,7 +32,7 @@ export default function FilterKeahlian({ skills }) {
         ))}
       </div>
 
-      <p className="mb-4 text-sm text-muted-foreground">
+      <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">
         Menampilkan {keahlianTerfilter.length} keahlian
       </p>
 

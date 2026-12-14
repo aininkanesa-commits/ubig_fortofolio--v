@@ -57,7 +57,7 @@ export default function Tentang() {
           <p className="leading-7 text-muted-foreground">
             Haiii! Aku Ainin, siswi RPL yang suka website dan desain.
             Aku senang mencoba hal baru, walaupun kadang coding bikin pusing.
-            But it's okay, masih proses jadi suhuuu 😲
+            But its okay, masih proses jadi suhuuu 😲
           </p>
         </Kartu>
 

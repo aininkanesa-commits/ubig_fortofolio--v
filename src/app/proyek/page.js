@@ -1,6 +1,6 @@
 
 import FilterProyek from "@/components/FilterProyek";
-import { supabase } from "@/lib/supabase";
+import { supabaseAdmin } from "@/lib/supabase";
 import { cacheLife } from "next/cache";
 
 export const instant = false;
@@ -18,7 +18,7 @@ async function ambilProyek() {
     expire: 3600,
   });
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseAdmin
     .from("projects")
     .select("*")
     .order("created_at");

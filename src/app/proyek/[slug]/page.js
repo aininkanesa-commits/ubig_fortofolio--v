@@ -4,12 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { supabase } from "@/lib/supabase";
+import { supabaseAdmin } from "@/lib/supabase";
 
 export const instant = false;
 
 async function ambilProyek(slug) {
-  const { data } = await supabase
+  const { data } = await supabaseAdmin
     .from("projects")
     .select("*")
     .eq("slug", slug)
