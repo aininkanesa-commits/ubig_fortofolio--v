@@ -73,7 +73,11 @@ export default function FormProyek({ aksi, proyek, teksTombol }) {
                     id="fitur"
                     name="fitur"
                     rows={3}
-                    defaultValue={state.proyek.fitur.join("\n")}
+                    defaultValue={
+                    Array.isArray(state.proyek.fitur)
+                    ? state.proyek.fitur.join("\n")
+                    : state.proyek.fitur || ""
+                    }
                     placeholder="Satu fitur per baris"
                 />
             </div>
